@@ -91,6 +91,20 @@
     };
   }
 
+  function address(srv) {
+    const addr = el("div", "addr");
+    const text = `${srv.ip}:${srv.port}`;
+    const copy = el("button", "copy", "Copy");
+    copy.type = "button";
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; }
+      catch { copy.textContent = "Select it"; }
+      setTimeout(() => (copy.textContent = "Copy"), 1500);
+    };
+    addr.append(el("code", null, text), copy);
+    return addr;
+  }
+
   function card(srv, st, updated) {
     const soon = srv.status !== "live";
     const c = el("article", "srv" + (soon ? " soon" : ""));
@@ -100,7 +114,9 @@
     const online = !soon && st && st.online && !stale;
 
     const top = el("div", "srv-top");
-    top.append(el("span", "srv-map", srv.map));
+    const title = el("div", "srv-title");
+    title.append(el("span", "srv-map", srv.label || srv.name), el("span", "srv-sub", srv.map));
+    top.append(title);
     const status = el("span");
     const pill = el("span", "pill" + (online ? " on" : ""),
       soon ? "Coming soon" : online ? "Online" : stale ? "Status unavailable" : "Offline");
@@ -110,7 +126,10 @@
     top.append(status);
     c.append(top);
 
-    if (soon) return c;
+    if (soon) {
+      if (srv.ip) c.append(address(srv));
+      return c;
+    }
 
     const pop = el("div", "srv-pop");
     const count = el("b");
@@ -144,17 +163,7 @@
     requestAnimationFrame(render);
     new ResizeObserver(() => render()).observe(box);
 
-    const addr = el("div", "addr");
-    const address = `${srv.ip}:${srv.port}`;
-    const copy = el("button", "copy", "Copy");
-    copy.type = "button";
-    copy.onclick = async () => {
-      try { await navigator.clipboard.writeText(address); copy.textContent = "Copied"; }
-      catch { copy.textContent = "Select it"; }
-      setTimeout(() => (copy.textContent = "Copy"), 1500);
-    };
-    addr.append(el("code", null, address), copy);
-    c.append(addr);
+    c.append(address(srv));
     return c;
   }
 

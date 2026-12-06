@@ -1,6 +1,7 @@
 [
   {
     "id": "nasdara",
+    "label": "PureZ AU1",
     "name": "PureZ | Nasdara | 1PP | Vanilla+",
     "map": "Nasdara",
     "status": "live",
@@ -9,9 +10,33 @@
     "queryPort": 2303
   },
   {
-    "id": "chernarus",
-    "name": "PureZ | Chernarus | 1PP | Vanilla+",
-    "map": "Chernarus",
-    "status": "soon"
+    "id": "au2",
+    "label": "PureZ AU2",
+    "name": "PureZ AU2 | Tropical Nasdara | 1PP | Vanilla+++",
+    "map": "Tropical Nasdara",
+    "status": "soon",
+    "ip": "165.217.131.151",
+    "port": 2302,
+    "queryPort": 2303
+  },
+  {
+    "id": "us1",
+    "label": "PureZ US1",
+    "name": "PureZ US1 | Tropical Chernarus | 1PP | Vanilla+++",
+    "map": "Tropical Chernarus",
+    "status": "soon",
+    "ip": "50.20.249.242",
+    "port": 2302,
+    "queryPort": 2303
+  },
+  {
+    "id": "eu1",
+    "label": "PureZ EU1",
+    "name": "PureZ EU1 | Tropical Chernarus | 1PP | Vanilla+++",
+    "map": "Tropical Chernarus",
+    "status": "soon",
+    "ip": "209.102.254.123",
+    "port": 2302,
+    "queryPort": 2303
   }
 ]
